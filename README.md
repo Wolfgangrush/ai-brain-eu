@@ -14,7 +14,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 # 🇪🇺 AI Brain for EU Lawyers
 
-> **Free practice OS for every EU solo lawyer (avocat · Anwalt · advocaat · abogado · avvocato · advokát · δικηγόρος · advokat · adwokat · ügyvéd · advogado · etc.). Terminal-native. Local-first by default (Ollama + Qwen3 / Mistral — nothing leaves your laptop). Cloud-LLM optional with the [Pseudonymisation Gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) sanitising PII before any prompt leaves the machine; Chapter V Article 46 supplementary safeguards remain YOUR responsibility for US-routed cloud transmission.**
+> **Free practice OS for every EU solo lawyer (avocat · Anwalt · advocaat · abogado · avvocato · advokát · δικηγόρος · advokat · adwokat · ügyvéd · advogado · etc.). Terminal-native. A local-model tier (Ollama + Qwen3 / Mistral) is the next milestone — not yet wired. Cloud-LLM behind the [Pseudonymisation Gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) sanitising PII before any prompt leaves the machine; Chapter V Article 46 supplementary safeguards remain YOUR responsibility for US-routed cloud transmission.**
 
 **For qualified legal professionals only.** Intended for lawyers admitted to practice in any EU Member State under the relevant national bar regulation, lawyers registered for cross-border practice under Directive 98/5/EC (Establishment Directive), in-house counsel of EU entities, trainee lawyers / stagiaires under supervision, and paralegals working under supervision. **If you are not a qualified legal professional, do not use this tool to produce client-facing legal work.** Read [DISCLAIMER.md](DISCLAIMER.md) before installation.
 
@@ -139,9 +139,19 @@ After this, **no queries leave your laptop**.
 
 Three honest model options — see [MODEL_SETUP.md](MODEL_SETUP.md):
 
+
+> ### ⚠️ Local-model tier is NOT wired yet (2026-08-16)
+> The local Ollama tier described below is **not implemented in this release** — no code path
+> routes inference to Ollama, so nothing in this repository currently delivers the
+> "nothing leaves your laptop" position, and no regulatory duty here is satisfied by *absence of
+> transmission* today. The **cloud path and its pseudonymisation gateway are real** (wired on
+> every egress, covered by tests). Assume every AI answer is cloud-processed until this notice is
+> removed. See `MODEL_SETUP.md`.
+
+
 | Choice | Cost | Privacy | Best for |
 |---|---|---|---|
-| 🥇 **Local Ollama + Qwen3 / Mistral** | €0 forever | 🟢 Perfect — nothing leaves your laptop · Schrems II moot (no cross-border transfer occurs) | **Client matters · GDPR Article 9 special categories · professional secrecy · Schrems-II-sensitive data · use this tier when zero cross-border data flow is required** |
+| 🚧 **Local Ollama + Qwen3 / Mistral** | €0 forever | ⛔ **NOT WIRED YET** — this tier is not implemented in this release; no duty is satisfied by absence of transmission today | *(planned — next milestone)* |
 | 🥈 **DeepSeek API** | ~€2-5/mo | ⚠️ Pseudonymisation Gateway sanitises EU national-ID/IBAN/case-references + names before transmission, BUT China is NOT on EU Commission adequacy list (Art 45 GDPR); Chapter V Article 46 supplementary safeguards still needed for the pseudonymised transmission | Non-client work · public-law research · templates |
 | 🥉 **Claude / Gemini API** | ~€25-70/mo | 🟢 Strong (enterprise privacy default-ON) — Gateway sanitises before transmission | Heavy daily users with executed Article 28 DPA + Schrems-II supplementary measures (SCCs + TIA + technical/organisational measures per EDPB Recommendation 01/2020) + EDPB guidance compliance. Gateway sanitisation supports your Transfer Impact Assessment but does NOT discharge it. |
 
@@ -237,7 +247,7 @@ The firm's audit log captures every API call (timestamp, agent, prompt-summary, 
 
 ### v0.3+ roadmap
 
-> What v0.1 already ships: (a) local-LLM default via `connect-local` (Ollama + Qwen3 — nothing leaves your laptop in local mode), (b) configurable cloud-LLM tier covering Claude / OpenAI / paid Gemini / DeepSeek, (c) Pseudonymisation Gateway sanitising PII before any cloud-LLM call, and (d) no first-party telemetry. The items below extend the floor — they are not a future replacement for what is already shipped.
+> What v0.1 already ships: (a) `connect-local` (prepares the machine for a local model; inference is **not** yet routed locally), (b) configurable cloud-LLM tier covering Claude / OpenAI / paid Gemini / DeepSeek, (c) Pseudonymisation Gateway sanitising PII before any cloud-LLM call, and (d) no first-party telemetry. The items below extend the floor — they are not a future replacement for what is already shipped.
 
 - **Signed offline-install bundle** — the `pip install` path currently touches PyPI and the Ollama model registry; v0.3+ ships a signed offline-installable archive with the Qwen3 model pre-bundled, removing the last network-touch point even at install time. For lawyers on physically air-gapped networks (sealed-court matter rooms, defence-and-security mandates).
 - **In-firm LLM tenant adapter** — drop-in config for Azure OpenAI / private Vertex / on-prem vLLM endpoints. Distinct from the today-shipped public-API cloud-LLM tier; targets lawyers whose firm already provisions LLM infrastructure under its own GDPR Art 28 DPA.
