@@ -10,7 +10,7 @@ references, all pointing at draft-with-docx. NO Indian/SG/US/UK-specific residue
 import re
 
 
-from ailawfirm_eu.agents import drafting_agent
+from aibrain_eu.agents import drafting_agent
 
 FOREIGN_RESIDUE = re.compile(
     r"\b1963\b|CrPC|BNSS|\bSLP\b|\b482\b|\bwrit\b|anticipatory\s+bail|indian-|"

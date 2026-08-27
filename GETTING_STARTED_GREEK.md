@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/to-grafeio-mou-eu
-ailawfirm-eu init ~/to-grafeio-mou-eu
-ailawfirm-eu mine ~/to-grafeio-mou-eu
-ailawfirm-eu search "Βρυξέλλες I-bis εκτέλεση"
+aibrain-eu init ~/to-grafeio-mou-eu
+aibrain-eu mine ~/to-grafeio-mou-eu
+aibrain-eu search "Βρυξέλλες I-bis εκτέλεση"
 ```
 
 ## 7 ειδικοί πράκτορες

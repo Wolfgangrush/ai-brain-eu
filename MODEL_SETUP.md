@@ -64,7 +64,7 @@ Alternative models:
 - `ollama pull mistral:7b` — 4 GB · European-developed model (in line with EU AI sovereignty preferences)
 - `ollama pull llama3.3:8b` — 5 GB
 
-Edit `~/.ailawfirm-eu/config.json`:
+Edit `~/.aibrain-eu/config.json`:
 
 ```json
 {

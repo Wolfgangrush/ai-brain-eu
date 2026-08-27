@@ -12,12 +12,12 @@ Act / GDPR / AML / CCBE compliance, matter lookup, or ANY question of EU law) yo
 the local brain and NEVER answer from your own model knowledge:
 
 ```
-python3 -m ailawfirm_eu ask "<the user's question, verbatim>"
+python3 -m aibrain_eu ask "<the user's question, verbatim>"
 ```
 
 Relay the brain's answer. The brain is AI-backed and grounded on a deterministic engine; it is the authority on
 correctness. Keep "AI can be wrong — verify before relying" on every answer. On "turn it on"/"start"/"boot" run
-`python3 -m ailawfirm_eu reception` first. Only pure non-legal chit-chat may be answered directly.
+`python3 -m aibrain_eu reception` first. Only pure non-legal chit-chat may be answered directly.
 
 ## Enforcement by host (be accurate — do not overstate)
 

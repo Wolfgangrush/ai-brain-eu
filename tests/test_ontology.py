@@ -1,6 +1,6 @@
 """Tests for EU ontology module."""
 
-from ailawfirm_eu.core.ontology import (
+from aibrain_eu.core.ontology import (
     MatterType,
     EUCourt,
     EUStatute,

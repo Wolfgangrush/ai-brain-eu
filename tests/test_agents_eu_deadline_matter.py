@@ -4,14 +4,14 @@ Acceptance tests (TDD) — EU deadline_agent + matter_agent (both were stub-in-d
 deadline_agent: Ireland Statute of Limitations 1957 (the EU brain's common-law anchor)
 for litigation limitation, PLUS the two GDPR procedural clocks a practitioner needs
 (DSAR response 1 month Art 12(3); personal-data-breach notification 72 hours Art 33).
-matter_agent: local store under ~/.ailawfirm_eu. NO foreign residue.
+matter_agent: local store under ~/.aibrain_eu. NO foreign residue.
 """
 
 import inspect
 import re
 
 
-from ailawfirm_eu.agents import deadline_agent, matter_agent
+from aibrain_eu.agents import deadline_agent, matter_agent
 
 FOREIGN_RESIDUE = re.compile(
     r"\b1963\b|CrPC|BNSS|\bSLP\b|\b482\b|\bwrit\b|indian-|ailawfirm[-_]india|"
@@ -70,7 +70,7 @@ class TestDeadlineEU:
 class TestMatterEU:
     def test_store_path_is_eu(self):
         src = inspect.getsource(matter_agent)
-        assert ".ailawfirm_eu" in src
+        assert ".aibrain_eu" in src
         assert ".ailawfirm-india" not in src and ".ailawfirm_singapore" not in src
 
     def test_add_then_list_roundtrip(self, tmp_path, monkeypatch):

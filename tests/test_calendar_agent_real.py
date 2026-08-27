@@ -2,11 +2,11 @@
 Acceptance tests (TDD) — EU calendar_agent must delegate to the real backend.
 
 The 'add' branch was a stub note. The real create/store logic already exists in
-ailawfirm_eu.mcp_tools.calendar_sync.eu_calendar_sync — the agent must delegate to it
+aibrain_eu.mcp_tools.calendar_sync.eu_calendar_sync — the agent must delegate to it
 so an add actually creates+stores an event. NO 'stub' language anywhere.
 """
 
-from ailawfirm_eu.agents import calendar_agent
+from aibrain_eu.agents import calendar_agent
 
 _ADD = "add E1::M1::Directions hearing::Full matter body::2026-08-12T10:00:00+02:00::2026-08-12T11:00:00+02:00"
 

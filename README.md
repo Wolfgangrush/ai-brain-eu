@@ -44,9 +44,9 @@ Every specialist is **AI-backed** by whatever host you launch it under (Claude �
 
 ## Recent fixes
 
-- **Unified ChromaDB collection name.** The MCP server's writes and the CLI/search path both now read the collection name from `AilawfirmEuConfig().collection_name` via a single `ailawfirm_eu.collection.get_collection_name()` accessor. Previously, the MCP server wrote to one collection while `search` / `mine` / `layers` / `compress` read from another, so drawers filed via the MCP server were invisible to `search` and vice versa. Drawers saved by either path are now findable by both.
+- **Unified ChromaDB collection name.** The MCP server's writes and the CLI/search path both now read the collection name from `AIBrainEuConfig().collection_name` via a single `aibrain_eu.collection.get_collection_name()` accessor. Previously, the MCP server wrote to one collection while `search` / `mine` / `layers` / `compress` read from another, so drawers filed via the MCP server were invisible to `search` and vice versa. Drawers saved by either path are now findable by both.
 - **Removed dead code.** Deleted `KnowledgeGraph.seed_from_entity_facts` (referenced a non-existent `fact_checker.py` and was never called) and the no-op `_ = signal_categories - {"pronoun"}` line in `entity_detector.classify_entity`.
-- **Consolidated duplicate stop-word lists.** `entity_detector.STOPWORDS` and `dialect._STOP_WORDS` were two near-identical sets kept in different files (and silently drifting). Both now import the deduplicated UNION from the new `ailawfirm_eu.stopwords.STOPWORDS` module.
+- **Consolidated duplicate stop-word lists.** `entity_detector.STOPWORDS` and `dialect._STOP_WORDS` were two near-identical sets kept in different files (and silently drifting). Both now import the deduplicated UNION from the new `aibrain_eu.stopwords.STOPWORDS` module.
 
 
 > 🛡️ **Pseudonymisation coverage (v0.1.1):** The privacy gateway pseudonymises PII before any cloud-API call; any residue the scanner can't fully resolve is surfaced to you and audit-logged — you retain the final call (v0.3 honest-disclosure). Covers EU-native identifiers (IBAN across 27 member states · EU VAT · EORI · German Steuer-ID · French INSEE · Italian Codice Fiscale · CJEU case numbers · EUR amounts) and Indian-diaspora identifiers (Aadhaar · PAN · GSTIN · IFSC · Indian phone — Europe has substantial South Asian diaspora). Generic patterns (email · names with honorifics · dates) work cross-jurisdiction. Per-member-state national-ID variants (27 countries) will expand in v0.2.
@@ -125,7 +125,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-eu.git
 ### Step 3 — Connect an AI brain (ONE COMMAND)
 
 ```bash
-ailawfirm-eu connect-local
+aibrain-eu connect-local
 ```
 
 This single command:
@@ -159,17 +159,17 @@ Three honest model options — see [MODEL_SETUP.md](MODEL_SETUP.md):
 
 **▶ Quickstart — the commands that now work:**
 ```bash
-python3 -m ailawfirm_eu reception                 # turn it on: greeting + systems check + memory
-python3 -m ailawfirm_eu ask "validate a case citation"
-python3 -m ailawfirm_eu ask "which court has jurisdiction over my matter"
-python3 -m ailawfirm_eu chat                      # interactive — type anything, it routes for you
-python3 -m ailawfirm_eu recap                     # what you did last time
+python3 -m aibrain_eu reception                 # turn it on: greeting + systems check + memory
+python3 -m aibrain_eu ask "validate a case citation"
+python3 -m aibrain_eu ask "which court has jurisdiction over my matter"
+python3 -m aibrain_eu chat                      # interactive — type anything, it routes for you
+python3 -m aibrain_eu recap                     # what you did last time
 ```
 Inside a host CLI (Claude / GLM / Codex) opened in this folder, just say **"turn it on"** — the receptionist greets you, Lawyer, and routes everything through the brain.
 
 
 ```bash
-ailawfirm-eu
+aibrain-eu
 ```
 
 Sample commands:
@@ -189,11 +189,11 @@ Sample commands:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-only state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm-eu/`. Never uploaded by the tool. Never synced to a third-party cloud by the tool. No telemetry. No "anonymous usage statistics." The publisher operates zero infrastructure and cannot access this folder. Verifiable via `grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_eu/` — should return only user-initiated cloud-LLM calls.
+**(1) Local-only state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.aibrain-eu/`. Never uploaded by the tool. Never synced to a third-party cloud by the tool. No telemetry. No "anonymous usage statistics." The publisher operates zero infrastructure and cannot access this folder. Verifiable via `grep -ri "telemetry\|analytics\|requests.post\|urlopen" aibrain_eu/` — should return only user-initiated cloud-LLM calls.
 
 **(2) LLM backend — you choose.** The default `connect-local` command configures Ollama + Qwen3 (or Mistral as European-developed alternative) to run the language model on your laptop (truly nothing leaves; Schrems II is moot in this configuration because no cross-border transfer occurs). If you opt into a cloud-LLM tier (DeepSeek / Claude / Gemini) for quality reasons, see the tier table above for cost + privacy trade-offs.
 
-**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm-eu/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_eu/pseudonymisation.py`) automatically substitutes real names, government IDs (IBAN across 27 Member States · EU VAT · EORI · German Steuer-ID · French INSEE · Italian Codice Fiscale · Aadhaar for Indian-diaspora matters), contact identifiers (phone · email), and case references (CJEU C-numbers · ECLI · national court formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
+**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.aibrain-eu/config.json`, the internalised `PseudonymisationGateway` (source: `aibrain_eu/pseudonymisation.py`) automatically substitutes real names, government IDs (IBAN across 27 Member States · EU VAT · EORI · German Steuer-ID · French INSEE · Italian Codice Fiscale · Aadhaar for Indian-diaspora matters), contact identifiers (phone · email), and case references (CJEU C-numbers · ECLI · national court formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
 
 **⚠️ Schrems II in cloud mode.** US-based cloud providers (Anthropic · OpenAI · Google) trigger GDPR Chapter V Article 44 + 46. Gateway sanitisation **reduces** Schrems II exposure (because what crosses the border is structurally pseudonymised — supports your Transfer Impact Assessment) but does **not eliminate** it. You must independently execute:
 - Standard Contractual Clauses (Module 2 for controller-to-processor transfers)
@@ -243,7 +243,7 @@ If your matter is:
 - **GDPR special-category data / health / criminal record / political opinion** → Stay in `connect-local` (Ollama + Qwen3) mode. Do not opt into any cloud-LLM tier for these matters; do not use free-tier Gemini.
 - **State secrets / classified material / under-seal court orders** → Stay in `connect-local` (Ollama + Qwen3) mode. For physically air-gapped networks where the pip-install / model-download / auto-update paths are also prohibited, await the v0.3+ signed offline-install bundle below.
 
-The firm's audit log captures every API call (timestamp, agent, prompt-summary, output-summary) at `~/.ailawfirm-eu/audit_logs/`. Logs never leave your machine. They are your professional-conduct compliance trail.
+The firm's audit log captures every API call (timestamp, agent, prompt-summary, output-summary) at `~/.aibrain-eu/audit_logs/`. Logs never leave your machine. They are your professional-conduct compliance trail.
 
 ### v0.3+ roadmap
 
@@ -266,8 +266,8 @@ Tracked at: [drafting-agents-core issues](https://github.com/Wolfgangrush/drafti
 ## 📁 Where your data lives
 
 ```
-~/.ailawfirm-eu/                     ← Mac/Linux
-C:\Users\YourName\.ailawfirm-eu\     ← Windows
+~/.aibrain-eu/                     ← Mac/Linux
+C:\Users\YourName\.aibrain-eu\     ← Windows
 ├── palace/                          ← all matter/client/citation memory (ChromaDB)
 ├── config.json                      ← your settings (AI provider · Member State · timezone · prefs)
 ├── calendars/                       ← generated .ics feeds for iPhone/Outlook subscribe
@@ -285,10 +285,10 @@ When a new version of AI Brain — EU is published, you pull it in with **one co
 ### Path 1 — Plain terminal
 
 ```
-ailawfirm-eu update
+aibrain-eu update
 ```
 
-Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-eu.git`. After it finishes, restart any open `ailawfirm-eu` session so the new skills + prompts load.
+Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-eu.git`. After it finishes, restart any open `aibrain-eu` session so the new skills + prompts load.
 
 ### Path 2 — Inside Claude Code
 
@@ -308,7 +308,7 @@ Type:
 /update
 ```
 
-Same outcome — Gemini calls `ailawfirm-eu update` for you.
+Same outcome — Gemini calls `aibrain-eu update` for you.
 
 ### When to update
 
@@ -320,7 +320,7 @@ Same outcome — Gemini calls `ailawfirm-eu update` for you.
 
 - Your matter folders (`~/Desktop/<your-firm>/<matter>/...`)
 - Your project-root `CLAUDE.md` (your customisations always win)
-- Your `~/.ailawfirm-eu/` config + palace data
+- Your `~/.aibrain-eu/` config + palace data
 - Your chosen AI model setup (Ollama · DeepSeek · Claude · Gemini)
 
 Only the firm's installed Python code, skills, and template files refresh. Your practice is unaffected.
@@ -330,7 +330,7 @@ Only the firm's installed Python code, skills, and template files refresh. Your 
 If a new version updates the template `CLAUDE.md` (the firm's standing rules), your project-root `CLAUDE.md` is preserved because your customisations always win. To see what changed in the template after an update:
 
 ```
-diff CLAUDE.md "$(python3 -c 'import ailawfirm_eu, os; print(os.path.join(os.path.dirname(ailawfirm_eu.__file__), "templates/CLAUDE.md"))')"
+diff CLAUDE.md "$(python3 -c 'import aibrain_eu, os; print(os.path.join(os.path.dirname(aibrain_eu.__file__), "templates/CLAUDE.md"))')"
 ```
 
 Review the diff and merge what you want into your own `CLAUDE.md`.

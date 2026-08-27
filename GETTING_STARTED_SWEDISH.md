@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/min-eu-byra
-ailawfirm-eu init ~/min-eu-byra
-ailawfirm-eu mine ~/min-eu-byra
-ailawfirm-eu search "Bryssel I-bis verkställighet"
+aibrain-eu init ~/min-eu-byra
+aibrain-eu mine ~/min-eu-byra
+aibrain-eu search "Bryssel I-bis verkställighet"
 ```
 
 ## 7 specialistagenter

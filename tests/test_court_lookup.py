@@ -1,6 +1,6 @@
 """Tests for eu_court_lookup MCP tool."""
 
-from ailawfirm_eu.mcp_tools.court_lookup import eu_court_lookup
+from aibrain_eu.mcp_tools.court_lookup import eu_court_lookup
 
 
 class TestEUCourtLookup:

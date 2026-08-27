@@ -32,13 +32,13 @@ AI Brain — EU is **local-first** software. Specifically:
 
 **(1) The codebase contains zero telemetry.** Verify with:
 ```bash
-grep -rE "telemetry|analytics|tracking|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" ailawfirm_eu/
+grep -rE "telemetry|analytics|tracking|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" aibrain_eu/
 ```
 Should return only legitimate cloud-AI calls (user-initiated, routed direct to user's chosen vendor).
 
 **(2) The publisher operates no server.** No AI Brain EU API. No cloud service. No database. The publisher's only infrastructure is the public GitHub repository.
 
-**(3) Storage is on the user's device.** All persistent state lives under `~/.ailawfirm-eu/`. The publisher has no access to this folder.
+**(3) Storage is on the user's device.** All persistent state lives under `~/.aibrain-eu/`. The publisher has no access to this folder.
 
 **(4) Network calls are limited to:**
 - Package installation (PyPI)
@@ -118,7 +118,7 @@ The Software does not use cookies (no browser surface). The Software does not pl
 
 The user can independently verify zero-collection:
 
-1. `grep -rE "telemetry|analytics|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" ailawfirm_eu/`
+1. `grep -rE "telemetry|analytics|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" aibrain_eu/`
 2. `cat requirements.txt`
 3. Run offline test (cloud-AI calls fail visibly; local features work)
 4. Network inspection with `nettop` / `nethogs` / Resource Monitor

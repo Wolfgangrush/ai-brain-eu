@@ -38,10 +38,10 @@ cd ai-law-firm-eu
 pip install -e .
 ```
 
-Verified: the CLI is now available as `ailawfirm-eu`. Test it:
+Verified: the CLI is now available as `aibrain-eu`. Test it:
 
 ```bash
-ailawfirm-eu --help
+aibrain-eu --help
 ```
 
 ---
@@ -53,10 +53,10 @@ ailawfirm-eu --help
 mkdir ~/my-eu-practice
 
 # Initialize it as an AI Brain palace
-ailawfirm-eu init ~/my-eu-practice
+aibrain-eu init ~/my-eu-practice
 ```
 
-This scans your directory and creates the memory palace structure at `~/.ailawfirm-eu/`. If you have existing case files, it auto-detects them.
+This scans your directory and creates the memory palace structure at `~/.aibrain-eu/`. If you have existing case files, it auto-detects them.
 
 ---
 
@@ -64,10 +64,10 @@ This scans your directory and creates the memory palace structure at `~/.ailawfi
 
 ```bash
 # Mine your practice files into memory
-ailawfirm-eu mine ~/my-eu-practice
+aibrain-eu mine ~/my-eu-practice
 
 # Search for anything
-ailawfirm-eu search "Brussels I-bis enforcement"
+aibrain-eu search "Brussels I-bis enforcement"
 ```
 
 ---
@@ -100,7 +100,7 @@ Register these with your AI assistant for richer EU law support:
 
 ## Privacy + Data Location
 
-Everything is local. The palace lives at `~/.ailawfirm-eu/palace` (ChromaDB). The calendar ICS file at `~/.ailawfirm-eu/calendar/eu_matters.ics`. No telemetry. No cloud sync. Your practice is yours.
+Everything is local. The palace lives at `~/.aibrain-eu/palace` (ChromaDB). The calendar ICS file at `~/.aibrain-eu/calendar/eu_matters.ics`. No telemetry. No cloud sync. Your practice is yours.
 
 Under GDPR: you are the data controller of your own practice data. The tool processes nothing externally.
 
@@ -133,7 +133,7 @@ If you deploy ANY AI for substantive judicial reasoning, that AI is High-Risk cl
 
 ## Troubleshooting
 
-**"No palace found"** → Run `ailawfirm-eu init ~/my-eu-practice` first.
+**"No palace found"** → Run `aibrain-eu init ~/my-eu-practice` first.
 
 **"Module not found"** → You're in the wrong directory. `cd ~/Desktop/ai-law-firm-eu` and `pip install -e .`
 

@@ -1,6 +1,6 @@
 """Tests for eu_citation_validator MCP tool — ECLI + CELEX."""
 
-from ailawfirm_eu.mcp_tools.citation_validator import eu_citation_validator
+from aibrain_eu.mcp_tools.citation_validator import eu_citation_validator
 
 
 class TestECLI:

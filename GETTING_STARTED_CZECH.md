@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/ma-eu-kancelar
-ailawfirm-eu init ~/ma-eu-kancelar
-ailawfirm-eu mine ~/ma-eu-kancelar
-ailawfirm-eu search "Brusel I-bis výkon"
+aibrain-eu init ~/ma-eu-kancelar
+aibrain-eu mine ~/ma-eu-kancelar
+aibrain-eu search "Brusel I-bis výkon"
 ```
 
 ## 7 specializovaných agentů

@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/mio-studio-eu
-ailawfirm-eu init ~/mio-studio-eu
-ailawfirm-eu mine ~/mio-studio-eu
-ailawfirm-eu search "Bruxelles I-bis esecuzione"
+aibrain-eu init ~/mio-studio-eu
+aibrain-eu mine ~/mio-studio-eu
+aibrain-eu search "Bruxelles I-bis esecuzione"
 ```
 
 ## 7 agenti specialistici

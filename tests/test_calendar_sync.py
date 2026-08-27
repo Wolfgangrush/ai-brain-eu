@@ -1,6 +1,6 @@
 """Tests for eu_calendar_sync MCP tool."""
 
-from ailawfirm_eu.mcp_tools.calendar_sync import eu_calendar_sync
+from aibrain_eu.mcp_tools.calendar_sync import eu_calendar_sync
 
 
 class TestCalendarSync:

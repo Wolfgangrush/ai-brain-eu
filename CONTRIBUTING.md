@@ -21,7 +21,7 @@ All tests must pass before a PR. Tests run without API keys or network access.
 ## Project structure
 
 ```
-ailawfirm_eu/   ← core package (see ailawfirm_eu/README.md for the module/agent guide)
+aibrain_eu/   ← core package (see aibrain_eu/README.md for the module/agent guide)
 tests/         ← test suite
 examples/      ← usage examples
 docs/          ← additional documentation

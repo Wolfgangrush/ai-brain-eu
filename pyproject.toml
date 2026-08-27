@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ailawfirm_eu"
+name = "aibrain_eu"
 version = "0.1.0"
 description = "AI Brain — EU Solo edition. Practice OS for EU solo advocates. Built on local memory architecture. Includes AI Act compliance + 13-language onboarding."
 readme = "README.md"
@@ -40,13 +40,13 @@ Repository = "https://github.com/Wolfgangrush/ai-brain-eu"
 "Bug Tracker" = "https://github.com/Wolfgangrush/ai-brain-eu/issues"
 
 [tool.setuptools.packages.find]
-include = ["ailawfirm_eu*"]
+include = ["aibrain_eu*"]
 
 [tool.setuptools.package-data]
-ailawfirm_eu = ["templates/*.md", "templates/*.toml"]
+aibrain_eu = ["templates/*.md", "templates/*.toml"]
 
 [project.scripts]
-ailawfirm-eu = "ailawfirm_eu:main"
+aibrain-eu = "aibrain_eu:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "twine>=4.0"]

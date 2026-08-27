@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/cabinetul-meu-eu
-ailawfirm-eu init ~/cabinetul-meu-eu
-ailawfirm-eu mine ~/cabinetul-meu-eu
-ailawfirm-eu search "Bruxelles I-bis executare"
+aibrain-eu init ~/cabinetul-meu-eu
+aibrain-eu mine ~/cabinetul-meu-eu
+aibrain-eu search "Bruxelles I-bis executare"
 ```
 
 ## 7 agenți specialiști

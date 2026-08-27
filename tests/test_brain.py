@@ -1,8 +1,8 @@
 """Tests for EU brain — intent classification and routing."""
 
-from ailawfirm_eu.brain.intents import Intent, AGENT_FOR_INTENT
-from ailawfirm_eu.brain.classifier import classify
-from ailawfirm_eu.brain.router import route, think
+from aibrain_eu.brain.intents import Intent, AGENT_FOR_INTENT
+from aibrain_eu.brain.classifier import classify
+from aibrain_eu.brain.router import route, think
 
 
 class TestIntent:

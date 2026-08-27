@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/maktabi-eu
-ailawfirm-eu init ~/maktabi-eu
-ailawfirm-eu mine ~/maktabi-eu
-ailawfirm-eu search "بروكسل I-bis تنفيذ"
+aibrain-eu init ~/maktabi-eu
+aibrain-eu mine ~/maktabi-eu
+aibrain-eu search "بروكسل I-bis تنفيذ"
 ```
 
 ## 7 وكلاء متخصصون

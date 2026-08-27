@@ -7,9 +7,9 @@ must preserve the union of the original per-module sets.
 
 import chromadb
 
-from ailawfirm_eu import config as _config_mod
-from ailawfirm_eu import searcher
-from ailawfirm_eu.stopwords import STOPWORDS
+from aibrain_eu import config as _config_mod
+from aibrain_eu import searcher
+from aibrain_eu.stopwords import STOPWORDS
 
 
 def _collection_name():

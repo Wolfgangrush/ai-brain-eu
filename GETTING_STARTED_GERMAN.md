@@ -19,9 +19,9 @@ pip install -e .
 
 ```bash
 mkdir ~/meine-eu-kanzlei
-ailawfirm-eu init ~/meine-eu-kanzlei
-ailawfirm-eu mine ~/meine-eu-kanzlei
-ailawfirm-eu search "Brüssel I-bis Vollstreckung"
+aibrain-eu init ~/meine-eu-kanzlei
+aibrain-eu mine ~/meine-eu-kanzlei
+aibrain-eu search "Brüssel I-bis Vollstreckung"
 ```
 
 ## 7 Fachagenten

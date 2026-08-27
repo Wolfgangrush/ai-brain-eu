@@ -37,9 +37,9 @@ If either pass fails, display warning before proceeding.
 ### Step 2: System state check
 ```bash
 echo "Python: $(python3 --version 2>&1)"
-echo "Package: $(pip show ailawfirm_eu 2>&1 | head -3)"
-echo "Data dir: $(ls -la ~/.ailawfirm-eu/ 2>&1 | head -5)"
-echo "Config: $(cat ~/.ailawfirm-eu/config.json 2>&1 | head -10)"
+echo "Package: $(pip show aibrain_eu 2>&1 | head -3)"
+echo "Data dir: $(ls -la ~/.aibrain-eu/ 2>&1 | head -5)"
+echo "Config: $(cat ~/.aibrain-eu/config.json 2>&1 | head -10)"
 ```
 
 ### Step 3: Jurisdiction context
@@ -71,8 +71,8 @@ Display the EU-specific legal framework:
 
 **System:**
 - Python: [version]
-- Package: ailawfirm_eu [version]
-- Data: ~/.ailawfirm-eu/ [status]
+- Package: aibrain_eu [version]
+- Data: ~/.aibrain-eu/ [status]
 
 **7 specialists online.**
 **CJEU + General Court + 27 Member State courts mapped.**
