@@ -76,8 +76,42 @@ PAN_RE = re.compile(r"\b[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]\b")
 # GSTIN: 2-digit state code + PAN + 1 entity number + Z + checksum
 GSTIN_RE = re.compile(r"\b\d{2}[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]\b")
 
-# Indian phone: +91 prefix optional, 10 digits starting 6-9
-PHONE_RE = re.compile(r"(?:\+91[\s-]?)?[6-9]\d{9}\b")
+# Phone: E.164 international (+ or 00, 7-15 digits), EU national formats (FR/DE/IT/ES/NL/IE/BE/AT/PT),
+# and Indian mobile (10 digits starting 6-9, with optional +91 prefix)
+PHONE_RE = re.compile(
+    r"(?:"
+    r"(?<![\w+])(?:\(\s*\+[1-9]\d{0,2}\s*\)|\+[1-9]\d{0,2})(?:[ .-]?(?:\(\d{1,5}\)|\d))+"
+    r"|"
+    r"(?<![\w./-])(?:\(\s*00 ?[1-9]\d{0,2}\s*\)|00 ?[1-9]\d{0,2})(?:[ .-]?(?:\(\d{1,5}\)|\d))+"
+    r"|"
+    r"(?<![\w./-])(?!(?:0[1-9]|[12]\d|3[01])[ .-](?:0[1-9]|1[0-2])[ .-](?:19|20)\d{2}(?![ .-]?\d))"
+    r"(?:\(0[1-9]\d{0,4}\)|0[1-9])(?:[ .-]?(?:\(\d{1,5}\)|\d))+"
+    r"|"
+    r"(?<![\w./-])[6-9]\d{9}"
+    r"|"
+    r"(?<![\w./-])(?:(?:[6-9]\d|2[1-9])\d[ -]\d{3}[ -]\d{3}"
+    r"|(?:[6-9]\d|2[1-9])[ -]\d{3}[ -]\d{2}[ -]\d{2}"
+    r"|(?:[6-9]\d|2[1-9])[ -]\d{3}[ -]\d{4}"
+    r"|[6-9]\d{2}[ -]\d{2}[ -]\d{2}[ -]\d{2})"
+    r")\b"
+)
+
+
+def _phone_validate(s: str) -> bool:
+    """Validate phone match: 7-15 digits (excluding +/00 prefix) and not a date or round amount."""
+    if re.fullmatch(r"(?:0[1-9]|[12]\d|3[01])[ .-](?:0[1-9]|1[0-2])[ .-](?:19|20)\d{2}", s):
+        return False
+    stripped = s.lstrip("( ")
+    if stripped.startswith("+"):
+        digits = re.sub(r"\D", "", stripped)
+    elif stripped.startswith("00"):
+        digits = re.sub(r"\D", "", stripped[2:])
+    else:
+        if s.endswith(("000 000", "000-000")) and not s.startswith("0"):
+            return False
+        digits = re.sub(r"\D", "", s)
+    return 7 <= len(digits) <= 15
+
 
 # Email
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
@@ -351,7 +385,7 @@ class PseudonymisationGateway:
             (BH_VEHICLE_RE, "VEHICLE"),
             (BANK_ACCT_RE, "BANK_ACCT"),
             (EMAIL_RE, "EMAIL"),
-            (PHONE_RE, "PHONE"),
+            (PHONE_RE, "PHONE", _phone_validate),
             (AMOUNT_RE, "AMOUNT"),
             (DATE_RE, "DATE"),
             (CONTEXT_NAME_LEAD_RE, "PERSON"),
