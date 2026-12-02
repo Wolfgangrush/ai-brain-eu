@@ -16,11 +16,20 @@ else
   echo "(run 'cd $CORE_DIR && git pull' to update)"
 fi
 
-# Create firm config from template
-CONFIG_FILE="$HOME/.aibrain_eu/config.toml"
+# Create firm config (~/.aibrain-eu/config.json)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CONFIG_FILE="$HOME/.aibrain-eu/config.json"
 mkdir -p "$(dirname "$CONFIG_FILE")"
 if [ ! -f "$CONFIG_FILE" ]; then
-  cp ./config.toml.template "$CONFIG_FILE"
+  python3 - "$SCRIPT_DIR/aibrain_eu/config.py" <<'PY'
+import importlib.util
+import sys
+
+spec = importlib.util.spec_from_file_location("aibrain_eu_config", sys.argv[1])
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+mod.AIBrainEuConfig().init()
+PY
   echo "Firm config created at: $CONFIG_FILE"
 fi
 

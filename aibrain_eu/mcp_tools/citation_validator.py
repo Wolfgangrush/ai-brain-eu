@@ -66,7 +66,7 @@ def eu_citation_validator(citation_string: str) -> dict:
             parse_notes=(
                 "No ECLI or CELEX pattern match. "
                 "ECLI format: ECLI:EU:C:2024:567. "
-                "CELEX format: 32024R1689 (GDPR). "
+                "CELEX format: 32024R1689 (AI Act), 32016R0679 (GDPR). "
             ),
         )
     )

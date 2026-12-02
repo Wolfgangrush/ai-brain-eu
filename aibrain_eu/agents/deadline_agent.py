@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+import calendar
 from datetime import date, timedelta
 import re
 
@@ -71,22 +74,52 @@ def _find_date(text):
     return None
 
 
+def _add_months(start: date, months: int) -> date:
+    """Add calendar months to ``start``, clamping day to month end (e.g. Feb 29 -> Feb 28)."""
+    total_months = start.month - 1 + months
+    year = start.year + total_months // 12
+    month = total_months % 12 + 1
+    day = min(start.day, calendar.monthrange(year, month)[1])
+    return date(year, month, day)
+
+
+def _compute_deadline(
+    start: date | None,
+    years: int | None = None,
+    months: int | None = None,
+    hours: int | None = None,
+) -> date | None:
+    """Compute calendar-aware deadline from start date and limitation/procedural period."""
+    if start is None:
+        return None
+    if years is not None:
+        return _add_months(start, years * 12)
+    if months is not None:
+        return _add_months(start, months)
+    if hours is not None:
+        return start + timedelta(hours=hours)
+    return None
+
+
 def handle(payload: str) -> dict:
     text = str(payload or "")
     query = text.lower()
+    years = None
+    months = None
+    hours = None
 
     if "data subject access" in query or "dsar" in query or "subject access" in query:
         category = "GDPR — DSAR response"
         period = "1 month"
         article = "GDPR Art 12(3) (extendable +2 months for complex requests)"
-        years = None
+        months = 1
     elif (
         "data breach" in query or "breach notification" in query or "personal data breach" in query
     ):
         category = "GDPR — breach notification"
         period = "72 hours"
         article = "GDPR Art 33 (notify supervisory authority within 72 hours where feasible)"
-        years = None
+        hours = 72
     elif any(term in query for term in ("defamation", "libel", "slander")):
         category = "Defamation"
         period = "1 year"
@@ -126,7 +159,7 @@ def handle(payload: str) -> dict:
         years = 6
 
     start = _find_date(text)
-    deadline = start + timedelta(days=years * 365) if start and years else None
+    deadline = _compute_deadline(start, years=years, months=months, hours=hours)
     days_remaining = (deadline - date.today()).days if deadline else None
 
     return {

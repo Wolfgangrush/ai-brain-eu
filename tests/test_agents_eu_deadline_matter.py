@@ -66,6 +66,39 @@ class TestDeadlineEU:
         for q in ["contract claim", "personal injury", "data breach", "recover land"]:
             assert not FOREIGN_RESIDUE.search(_flat(deadline_agent.handle(q))), q
 
+    def test_contract_six_years_leap_year_aware(self):
+        res = deadline_agent.handle("breach of contract on 2020-01-15")
+        assert res["start_date"] == "2020-01-15"
+        assert res["deadline"] == "2026-01-15"
+
+    def test_land_twelve_years_leap_year_aware(self):
+        res = deadline_agent.handle("recover land from 2016-03-01")
+        assert res["start_date"] == "2016-03-01"
+        assert res["deadline"] == "2028-03-01"
+
+    def test_leap_day_anniversary_clamped(self):
+        res = deadline_agent.handle("defamation on 2020-02-29")
+        assert res["start_date"] == "2020-02-29"
+        assert res["deadline"] == "2021-02-28"
+
+    def test_gdpr_dsar_one_month_deadline(self):
+        leap_res = deadline_agent.handle("DSAR received on 2024-01-31")
+        assert leap_res["start_date"] == "2024-01-31"
+        assert leap_res["deadline"] == "2024-02-29"
+
+        year_end_res = deadline_agent.handle("data subject access request on 2024-12-15")
+        assert year_end_res["start_date"] == "2024-12-15"
+        assert year_end_res["deadline"] == "2025-01-15"
+
+    def test_gdpr_breach_72_hours_deadline(self):
+        leap_res = deadline_agent.handle("personal data breach discovered on 2024-02-28")
+        assert leap_res["start_date"] == "2024-02-28"
+        assert leap_res["deadline"] == "2024-03-02"
+
+        non_leap_res = deadline_agent.handle("data breach on 2025-02-28")
+        assert non_leap_res["start_date"] == "2025-02-28"
+        assert non_leap_res["deadline"] == "2025-03-03"
+
 
 class TestMatterEU:
     def test_store_path_is_eu(self):

@@ -1,5 +1,7 @@
 """Tests for eu_citation_validator MCP tool — ECLI + CELEX."""
 
+from pathlib import Path
+
 from aibrain_eu.mcp_tools.citation_validator import eu_citation_validator
 
 
@@ -32,7 +34,7 @@ class TestECLI:
 
 
 class TestCELEX:
-    def test_celex_gdpr(self):
+    def test_celex_ai_act(self):
         result = eu_citation_validator("32024R1689")
         assert result["valid"]
         assert result["format"] == "CELEX"
@@ -41,10 +43,28 @@ class TestCELEX:
         assert result["celex_type"] == "R"
         assert result["celex_number"] == "1689"
 
-    def test_celex_basic(self):
+    def test_celex_gdpr(self):
         result = eu_citation_validator("32016R0679")
         assert result["valid"]
         assert result["format"] == "CELEX"
+        assert result["celex_sector"] == "3"
+        assert result["celex_year"] == 2016
+        assert result["celex_type"] == "R"
+        assert result["celex_number"] == "0679"
+
+    def test_celex_example_labels_are_accurate(self):
+        invalid = eu_citation_validator("not a citation")
+        notes = invalid["parse_notes"]
+        assert "32024R1689 (GDPR)" not in notes
+        assert "32024R1689 (AI Act)" in notes
+        assert "32016R0679 (GDPR)" in notes
+
+        mcp_server_src = (
+            Path(__file__).resolve().parents[1] / "aibrain_eu" / "mcp_server.py"
+        ).read_text(encoding="utf-8")
+        assert "32024R1689 for GDPR" not in mcp_server_src
+        assert "32024R1689 for AI Act" in mcp_server_src
+        assert "32016R0679 for GDPR" in mcp_server_src
 
 
 class TestInvalid:

@@ -746,7 +746,7 @@ TOOLS = {
         "handler": tool_eu_court_lookup,
     },
     "eu_citation_validator": {
-        "description": "Validate and parse an EU legal citation. Supports ECLI (ECLI:EU:C:2024:567, ECLI:EU:T:2024:234, national codes) and CELEX (32024R1689 for GDPR). Returns parsed components.",
+        "description": "Validate and parse an EU legal citation. Supports ECLI (ECLI:EU:C:2024:567, ECLI:EU:T:2024:234, national codes) and CELEX (32024R1689 for AI Act, 32016R0679 for GDPR). Returns parsed components.",
         "input_schema": {
             "type": "object",
             "properties": {

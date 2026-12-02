@@ -32,7 +32,7 @@ You need:
 # Clone the repo
 cd ~/Desktop
 git clone https://github.com/Wolfgangrush/ai-brain-eu.git
-cd ai-law-firm-eu
+cd ai-brain-eu
 
 # Install in development mode
 pip install -e .
@@ -135,7 +135,7 @@ If you deploy ANY AI for substantive judicial reasoning, that AI is High-Risk cl
 
 **"No palace found"** → Run `aibrain-eu init ~/my-eu-practice` first.
 
-**"Module not found"** → You're in the wrong directory. `cd ~/Desktop/ai-law-firm-eu` and `pip install -e .`
+**"Module not found"** → You're in the wrong directory. `cd ~/Desktop/ai-brain-eu` and `pip install -e .`
 
 **ChromaDB issues on macOS** → `brew install chromadb` or `pip install chromadb --upgrade`
 

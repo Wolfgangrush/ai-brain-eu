@@ -6,7 +6,7 @@ Thanks for wanting to help. **AI Brain — EU** is open source (MIT). Contributi
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-eu.git
-cd ai-law-firm-eu
+cd ai-brain-eu
 pip install -e ".[dev]"
 ```
 

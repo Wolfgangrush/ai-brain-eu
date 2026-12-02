@@ -11,7 +11,7 @@ AI Brain EU is een **geheugengebaseerde assistent voor kantoorbeheer** voor onaf
 ```bash
 cd ~/Desktop
 git clone https://github.com/Wolfgangrush/ai-brain-eu.git
-cd ai-law-firm-eu
+cd ai-brain-eu
 pip install -e .
 ```
 
